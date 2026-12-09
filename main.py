@@ -18,6 +18,8 @@ def load_input(path: str) -> polars.DataFrame:
     df = polars.read_csv(path)
     if "date" in df.columns:
         df = df.with_columns(polars.col("date").str.to_date("%Y/%m/%d", strict=False))
+    else:
+        return df
     return df
 
 
@@ -33,9 +35,15 @@ def run() -> None:
     df = load_input(args.input)
     classified = classify_frame(df, args.model, batch_size=args.batch_size)
     classified.write_csv(args.output)
+
+    poor = classified.filter(polars.col("needs_review"))
     total = classified.height
-    review = classified.filter(polars.col("needs_review")).height
-    print(f"Classified {total} rows -> {args.output} ({review} need review).")
+    print(f"Total: {total}, Well: {total - poor.height}, Poor: {poor.height}")
+    print(poor.select(["biller", "narrative", "suggested_code", "confidence"]))
+    out = Path(args.output)
+    review_path = str(out.with_name(f"{out.stem}_review{out.suffix or '.csv'}"))
+    poor.write_csv(review_path)
+    print(f"Review queue written to: {review_path}")
 
 
 if __name__ == "__main__":
