@@ -10,11 +10,11 @@ dependencies = [
 ]
 
 [project.scripts]
-classify = "classify:main"
+legal-billing = "main:run"
 
 [build-system]
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["classify"]
+py-modules = ["main", "classify"]

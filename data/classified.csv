@@ -1,0 +1,3 @@
+date,biller,narrative,hours,rate,suggested_code,confidence,second_best,reason,needs_review
+2026-12-08,DW,Teaching Scott how to code,1.4,150,ADM,0.3,,"ADM is correct because internal training of a colleague is administrative, though the narrative is vague and does not match any legal task code well.",true
+2026-12-08,SG,Learning how to code with Daniel,1.4,400,ADM,0.3,,"ADM is correct because learning a skill with a colleague is internal administrative time, though the narrative is vague and does not match any legal task code well.",true
