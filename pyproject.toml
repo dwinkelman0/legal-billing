@@ -1,0 +1,20 @@
+[project]
+name = "legal-billing"
+version = "0.1.0"
+description = "Reconcile billing records for a law firm"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "polars>=2.2.0",
+    "pydantic>=2",
+]
+
+[project.scripts]
+classify = "classify:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["classify"]
